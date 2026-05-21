@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --bg: #04040a;
+  --bg-elev: #0b0b14;
+  --text: #f7f8ff;
+  --text-muted: #8b8da3;
+  --border: rgba(255, 255, 255, 0.06);
+
+  /* EL Mídia brand: red + electric blue */
+  --brand: #dd2831;
+  --brand-strong: #b81d25;
+  --bolt: #2563eb;
+  --bolt-strong: #1d4ed8;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(37, 99, 235, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(221, 40, 49, 0.14), transparent 60%),
+    radial-gradient(700px 500px at 0% 80%, rgba(37, 99, 235, 0.08), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(221, 40, 49, 0.45);
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #04040a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dd2831, #2563eb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f2333f, #4d83ff);
+}
+
+/* Display heading utility */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Brand emphasis text — flat, no gradient (per design req) */
+  .text-gradient,
+  .text-gradient-red {
+    color: #dd2831;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+  .text-gradient-blue,
+  .text-gradient-bolt {
+    color: #2563eb;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+
+  /* Glass / surface — kept cheap on GPU */
+  .surface {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  }
+  .surface-strong {
+    background: linear-gradient(180deg, rgba(20, 22, 38, 0.92), rgba(11, 11, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* CSS containment — isolates paint/layout of cards so the rest of the page
+     does not invalidate when one card animates. Cheap, huge perf win on scroll. */
+  .contain-card {
+    contain: layout paint style;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 400px;
+  }
+
+  /* Grid pattern background */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-sm {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Conic glow — brand red ⇢ electric blue */
+  .glow-conic {
+    background: conic-gradient(
+      from 200deg at 50% 50%,
+      rgba(37, 99, 235, 0) 0deg,
+      rgba(37, 99, 235, 0.55) 60deg,
+      rgba(221, 40, 49, 0.6) 180deg,
+      rgba(37, 99, 235, 0.45) 280deg,
+      rgba(37, 99, 235, 0) 360deg
+    );
+    filter: blur(60px);
+  }
+
+  /* Mask fade utilities */
+  .mask-radial-fade {
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+  .mask-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  /* Premium hairline border with gradient */
+  .border-hairline {
+    position: relative;
+  }
+  .border-hairline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 40%, rgba(221, 40, 49, 0.35));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+  }
+
+  /* Shimmer button — brand red */
+  .shimmer-btn {
+    background: linear-gradient(
+      110deg,
+      #dd2831 0%,
+      #f2333f 30%,
+      #ffffff 50%,
+      #f2333f 70%,
+      #dd2831 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3.5s linear infinite;
+  }
+
+  /* LED dot pattern for billboard */
+  .led-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1.5px);
+    background-size: 8px 8px;
+  }
+
+  /* Subtle film grain */
+  .film-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+/* Below-the-fold sections: skip rendering work until they scroll near.
+   Hero is the LCP — never skip it. */
+main > section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
+}
+
+/* Cheap CSS reveal on scroll — no JS, no framer-motion overhead.
+   Triggered by IntersectionObserver attached in components/ui/use-reveal.ts. */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Explicit marquee keyframes (kept outside Tailwind so inline animation works
+   even when the class isn't statically present in the stylesheet) */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-x {
+  animation: marquee-x var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+.marquee-x.is-reverse {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-x {
+    animation: none;
+  }
+}
+
+@keyframes rotateWordIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Reduce motion for users that prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6a04a"/>
+      <stop offset="35%" stop-color="#e87a3c"/>
+      <stop offset="60%" stop-color="#5a3f2f"/>
+      <stop offset="100%" stop-color="#1a1410"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="20%" r="35%">
+      <stop offset="0%" stop-color="#fff5e0" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#fbb24a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fbb24a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#sun)"/>
+  <!-- Stylised distant skyline -->
+  <g opacity="0.6">
+    <rect x="0" y="620" width="80" height="460" fill="#3a2818"/>
+    <rect x="80" y="580" width="120" height="500" fill="#4a3520"/>
+    <rect x="200" y="640" width="100" height="440" fill="#3a2818"/>
+    <rect x="300" y="600" width="160" height="480" fill="#5a4030"/>
+    <rect x="460" y="660" width="80" height="420" fill="#3a2818"/>
+    <rect x="540" y="560" width="180" height="520" fill="#4a3520"/>
+    <rect x="720" y="640" width="120" height="440" fill="#3a2818"/>
+    <rect x="840" y="600" width="180" height="480" fill="#5a4030"/>
+    <rect x="1020" y="580" width="120" height="500" fill="#4a3520"/>
+    <rect x="1140" y="640" width="160" height="440" fill="#3a2818"/>
+    <rect x="1300" y="600" width="200" height="480" fill="#5a4030"/>
+    <rect x="1500" y="640" width="140" height="440" fill="#3a2818"/>
+    <rect x="1640" y="600" width="280" height="480" fill="#4a3520"/>
+  </g>
+  <!-- Foreground rooftops -->
+  <g opacity="0.85">
+    <rect x="0" y="780" width="160" height="300" fill="#241712"/>
+    <rect x="160" y="820" width="100" height="260" fill="#1e1310"/>
+    <rect x="260" y="760" width="180" height="320" fill="#2a1a14"/>
+    <rect x="440" y="820" width="120" height="260" fill="#1e1310"/>
+    <rect x="560" y="780" width="200" height="300" fill="#241712"/>
+    <rect x="760" y="800" width="160" height="280" fill="#1e1310"/>
+    <rect x="920" y="760" width="220" height="320" fill="#2a1a14"/>
+    <rect x="1140" y="820" width="140" height="260" fill="#1e1310"/>
+    <rect x="1280" y="780" width="200" height="300" fill="#241712"/>
+    <rect x="1480" y="800" width="180" height="280" fill="#1e1310"/>
+    <rect x="1660" y="760" width="260" height="320" fill="#2a1a14"/>
+  </g>
+  <!-- Window lights -->
+  <g fill="#ffd28a" opacity="0.7">
+    <rect x="40" y="850" width="3" height="6"/>
+    <rect x="60" y="870" width="3" height="6"/>
+    <rect x="120" y="900" width="3" height="6"/>
+    <rect x="280" y="830" width="3" height="6"/>
+    <rect x="320" y="850" width="3" height="6"/>
+    <rect x="380" y="880" width="3" height="6"/>
+    <rect x="580" y="830" width="3" height="6"/>
+    <rect x="620" y="850" width="3" height="6"/>
+    <rect x="700" y="870" width="3" height="6"/>
+    <rect x="800" y="850" width="3" height="6"/>
+    <rect x="960" y="830" width="3" height="6"/>
+    <rect x="1000" y="850" width="3" height="6"/>
+    <rect x="1080" y="870" width="3" height="6"/>
+    <rect x="1180" y="850" width="3" height="6"/>
+    <rect x="1320" y="830" width="3" height="6"/>
+    <rect x="1380" y="850" width="3" height="6"/>
+    <rect x="1500" y="850" width="3" height="6"/>
+    <rect x="1700" y="830" width="3" height="6"/>
+    <rect x="1780" y="850" width="3" height="6"/>
+  </g>
+</svg>
